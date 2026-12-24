@@ -1,12 +1,16 @@
-import {supabase as db} from './supabase';
+import {supabase as db,getMode} from './supabase';
 import {validVideo} from '../lib/media';
 const ok=(r:any)=>{if(r.error)throw Error(r.error.message);return r.data};
 async function all(table:string,order:string,asc=true){const out:any[]=[];for(let i=0;;i+=1000){const rows=ok(await db.from(table).select('*').order(order,{ascending:asc}).order('id').range(i,i+999));out.push(...rows);if(rows.length<1000)return out}}
 const uidNow=async()=>(await db.auth.getUser()).data.user!.id;
-export async function loadData(){const uid=await uidNow();const profile=ok(await db.from('profiles').select('*').eq('id',uid).maybeSingle());if(!profile)return {profile:null};
-const [clients,programs,sessions,sets,ex]=await Promise.all([all('clients','created',false),all('programs','created',false),all('sessions','date',false),all('sets','set_number'),profile.role==='coach'?all('exercises','name'):[]]);
-sets.sort((a,b)=>a.exercise_index-b.exercise_index||a.set_number-b.set_number);
-return {profile,clients,programs,sessions,sets,exercises:ex.map((e:any)=>({...e,coach_id:e.coach_id,group:e.category}))}}
+export async function loadData(){const uid=await uidNow(),mode=getMode();const profile=ok(await db.from('profiles').select('*').eq('id',uid).maybeSingle());if(!profile)return {profile:null};
+let clients=await all('clients','created',false);
+clients=clients.filter((c:any)=>(mode==='coach'?c.coach_id:c.athlete_id)===uid);
+if(mode==='athlete'&&!clients.length)return {profile:null};
+const [p,s,t,ex]=await Promise.all([all('programs','created',false),all('sessions','date',false),all('sets','set_number'),mode==='coach'?all('exercises','name'):[]]);
+const ids=new Set(clients.map((c:any)=>c.id)),programs=p.filter((x:any)=>ids.has(x.client_id)),sessions=s.filter((x:any)=>ids.has(x.client_id)),sids=new Set(sessions.map((x:any)=>x.id)),sets=t.filter((x:any)=>sids.has(x.session_id));
+sets.sort((a:any,b:any)=>a.exercise_index-b.exercise_index||a.set_number-b.set_number);
+return {profile:{...profile,role:mode},clients,programs,sessions,sets,exercises:ex.map((e:any)=>({...e,group:e.category}))}}
 function clean(e:any){if(!validVideo(e.video||''))throw Error('Usa un video de YouTube, Vimeo o súbelo.');return {name:e.name.trim(),group:e.group||'General',body:e.body||'General',tip:e.tip,video:e.video||'',images:e.images||[]}}
 export async function act(b:any){
 switch(b.action){
