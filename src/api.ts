@@ -26,7 +26,7 @@ let root_id=null;if(b.base_id){const last=ok(await db.from('programs').select('i
 ok(await db.from('programs').insert({client_id:b.client_id,root_id,title:b.title,weeks:b.weeks,start:b.start,days}));break}
 case 'session':{const p=ok(await db.from('programs').select('days').eq('id',b.program_id).single()),day=p.days[b.day_index];
 if(day.rest)throw Error('Este día es de descanso.');
-ok(await db.rpc('save_session',{p_id:b.id,p_client:b.client_id,p_program:b.program_id,p_date:b.date,p_day:day.name,p_week:b.week,p_snapshot:day,p_notes:b.notes||'',p_sets:b.sets.map((s:any)=>({...s,exercise:day.exercises[s.exercise_index].name}))}));const n=(v:any)=>v===''||v==null?null:Number(v);ok(await db.from('sessions').update({pain:n(b.pain),effort:n(b.effort)}).eq('id',b.id));break}
+ok(await db.rpc('save_session',{p_id:b.id,p_client:b.client_id,p_program:b.program_id,p_date:b.date,p_day:day.name,p_week:b.week,p_snapshot:day,p_notes:b.notes||'',p_sets:b.sets.map((s:any)=>({...s,exercise:day.exercises[s.exercise_index].name}))}));const n=(v:any)=>v===''||v==null?null:Number(v);ok(await db.from('sessions').update({pain:n(b.pain),effort:n(b.effort),pain_zone:b.zone||''}).eq('id',b.id));break}
 case 'edit_set':ok(await db.from('sets').update({kg:b.kg,reps:b.reps,rir:b.rir}).eq('id',b.id));break;
 case 'delete_session':ok(await db.from('sessions').delete().eq('id',b.id));break;
 }}

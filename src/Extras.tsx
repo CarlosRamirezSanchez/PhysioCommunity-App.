@@ -14,7 +14,7 @@ export function Summary({data,close}:{data:any,close:()=>void}){return <div clas
 export function SessionExtra({s,coach,reload}:{s:any,coach:boolean,reload:()=>void}){
   const [text,setText]=useState(s.comment||''),[msg,setMsg]=useState('');
   async function save(){const r=await supabase.rpc('set_comment',{p_session:s.id,p_text:text});setMsg(r.error?r.error.message:'Comentario guardado.');if(!r.error)reload()}
-  return <div className="session-note">{(s.pain!=null||s.effort!=null)&&<p>Dolor: {s.pain??'—'}/10 · Esfuerzo: {s.effort??'—'}/10</p>}
+  return <div className="session-note">{(s.pain!=null||s.effort!=null)&&<p>Dolor: {s.pain??'—'}/10{s.pain_zone?` (${s.pain_zone})`:''} · Esfuerzo: {s.effort??'—'}/10</p>}
     {coach?<><label className="no-print">Tu comentario<textarea maxLength={1000} value={text} onChange={e=>setText(e.target.value)}/></label><button type="button" className="secondary no-print" onClick={save}>Guardar comentario</button>{msg&&<small role="status"> {msg}</small>}</>:s.comment&&<p><strong>Tu entrenador:</strong> {s.comment}</p>}</div>;
 }
 

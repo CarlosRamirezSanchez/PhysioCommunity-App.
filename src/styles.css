@@ -72,3 +72,6 @@
 .notice{border-left:4px solid var(--gold);background:#f4f4f4;padding:12px;border-radius:8px}
 .print-only{display:none}
 @media print{.sidebar,.main>header,footer,.bottom-nav,.no-print,.main button{display:none!important}.print-only{display:block}.main{margin:0;padding:0}.table-scroll{overflow:visible}}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.cal span,.cal b{padding:10px 0;border-radius:8px;border:2px solid transparent;font-size:14px}
+.cal .done{background:#111;color:#fff}.cal .plan{border-color:var(--gold)}.cal .missed{background:#ddd}
