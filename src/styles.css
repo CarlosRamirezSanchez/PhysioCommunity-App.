@@ -12,3 +12,23 @@
 
 .alert[role=alert]{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);width:min(560px,92vw);z-index:60}
 .sidebar .mobile-menu{align-self:flex-end}
+
+/* Identidad: negro, blanco, grises y dorado */
+:root{--gold:#e0ac2b}
+.main>header{background:#111;color:#fff;border:0}
+.main>header .breadcrumb,.main>header .breadcrumb strong,.main>header .icon-button,.main>header span:not(.avatar){color:#fff}
+.main>header .pulse{color:#fff;flex:none}
+.primary,.primary:hover,.gold{background:var(--gold);color:#111}
+.gold{min-height:48px;width:100%;border:0;border-radius:12px;font-weight:700;font-size:16px;margin-top:16px}
+.primary,.secondary{min-height:48px;border-radius:12px;font-size:16px}
+.icon-button{min-width:48px;min-height:48px}
+.logging{margin-bottom:24px}
+.logging h2{font-size:20px}
+.logging .eyebrow,.set-grid.grid-head{font-size:14px;letter-spacing:0}
+.set-grid{grid-template-columns:70px repeat(3,1fr) 48px}
+.set-grid input{min-height:48px;font-size:18px;min-width:0}
+.check{height:48px;border:1px solid #ababab;border-radius:10px;background:#fff;color:#5c5c5c;font-size:20px}
+.check.done{background:var(--gold);border-color:var(--gold);color:#111}
+.last-time{background:#f4f4f4;border-radius:10px;padding:12px;font-size:14px}
+@media(max-width:760px){.set-grid{grid-template-columns:24px repeat(3,1fr) 48px;gap:8px}.set-grid.grid-head{font-size:12px}}
+.onboarding{padding:0 16px}
