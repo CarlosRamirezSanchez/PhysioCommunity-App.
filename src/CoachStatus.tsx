@@ -1,3 +1,4 @@
+import {useView,ViewToggle} from './ViewToggle';
 const day=(d:Date)=>d.toLocaleDateString('en-CA');
 // Compara los días de entreno de los 7 días anteriores (sin contar hoy) con las sesiones registradas.
 function status(c:any,programs:any[],sessions:any[]){
@@ -13,5 +14,6 @@ function status(c:any,programs:any[],sessions:any[]){
   return done>=expected?['Al día','ok']:['Atrasado','late'];
 }
 export function CoachStatus({clients,programs,sessions,open}:{clients:any[],programs:any[],sessions:any[],open:(id:string,tab:string)=>void}){
-  return <section className="panel"><h2>Tus atletas</h2><p className="muted">Según los últimos 7 días.</p>{clients.length===0&&<p>Aún no tienes atletas.</p>}{clients.map(c=>{const [label,kind]=status(c,programs,sessions);return <div className="athlete-row" key={c.id}><strong>{c.name}</strong><span className={'state '+kind}>{label}</span><button type="button" className="secondary" onClick={()=>open(c.id,'Progreso')}>Progreso</button><button type="button" className="primary" onClick={()=>open(c.id,'Rutinas')}>Rutina</button></div>})}</section>;
+  const [view,toggle]=useView('status');
+  return <section className="panel"><div className="athletes-head"><h2>Tus atletas</h2><ViewToggle view={view} toggle={toggle}/></div><p className="muted">Según los últimos 7 días.</p>{clients.length===0&&<p>Aún no tienes atletas.</p>}<div className={'athletes '+view}>{clients.map(c=>{const [label,kind]=status(c,programs,sessions);return <div className="athlete-row" key={c.id}><strong>{c.name}</strong><span className={'state '+kind}>{label}</span><button type="button" className="secondary" onClick={()=>open(c.id,'Progreso')}>Progreso</button><button type="button" className="primary" onClick={()=>open(c.id,'Rutinas')}>Rutina</button></div>})}</div></section>;
 }

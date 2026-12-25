@@ -41,3 +41,20 @@
 .bottom-nav button.on{background:#111;color:#fff}
 .main:has(.bottom-nav){padding-bottom:84px}
 .main:has(.bottom-nav) .alert[role=alert]{bottom:90px}}
+/* Galería o lista, y más aire */
+.view-toggle{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 16px;margin-left:auto;border:1px solid var(--line);border-radius:12px;background:#fff;color:#111;font-weight:700}
+.main .panel{margin-bottom:24px}
+.client-grid,.client-grid.grid{gap:20px}
+.athletes-head{display:flex;align-items:center;gap:12px}
+.athletes.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.athletes.grid .athlete-row{border:1px solid var(--line);border-radius:12px;padding:16px}
+.client-grid.list{grid-template-columns:1fr;gap:12px}
+.client-grid.list .client-card{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:16px;margin:0}
+.client-grid.list .client-card>*{margin:0;width:auto}
+.client-grid.list .client-card h2{font-size:18px;flex:1 1 160px}
+.client-grid.list .client-card p{display:none}
+.list>.library-card{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 0;margin-bottom:12px}
+.list>.library-card .library-visual,.list>.library-card>p,.list>.library-card .media-guide{display:none}
+.list>.library-card h2{flex:1 1 180px;margin:0 16px}
+.list>.library-card>.badge{margin:0}
+[class*="library"].list{display:block}
