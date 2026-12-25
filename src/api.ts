@@ -10,7 +10,7 @@ if(mode==='athlete'&&!clients.length)return {profile:null};
 const [p,s,t,ex]=await Promise.all([all('programs','created',false),all('sessions','date',false),all('sets','set_number'),mode==='coach'?all('exercises','name'):[]]);
 const ids=new Set(clients.map((c:any)=>c.id)),programs=p.filter((x:any)=>ids.has(x.client_id)),sessions=s.filter((x:any)=>ids.has(x.client_id)),sids=new Set(sessions.map((x:any)=>x.id)),sets=t.filter((x:any)=>sids.has(x.session_id));
 sets.sort((a:any,b:any)=>a.exercise_index-b.exercise_index||a.set_number-b.set_number);
-return {profile:{...profile,role:mode},clients,programs,sessions,sets,exercises:ex.map((e:any)=>({...e,group:e.category}))}}
+return {profile:{...profile,role:mode},clients,programs,sessions,sets,exercises:ex.map((e:any)=>({...e,group:e.category,coach_id:e.coach_id===uid?uid:null}))}}
 function clean(e:any){if(!validVideo(e.video||''))throw Error('Usa un video de YouTube, Vimeo o súbelo.');return {name:e.name.trim(),group:e.group||'General',body:e.body||'General',tip:e.tip,video:e.video||'',images:e.images||[]}}
 export async function act(b:any){
 switch(b.action){
