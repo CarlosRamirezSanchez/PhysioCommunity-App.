@@ -58,3 +58,12 @@
 .list>.library-card h2{flex:1 1 180px;margin:0 16px}
 .list>.library-card>.badge{margin:0}
 [class*="library"].list{display:block}
+/* Rutina en lista desplegable */
+.days-grid{margin-top:16px}
+.days-grid.list{display:flex;flex-direction:column;gap:12px}
+.main .day-item{margin:0;padding:0 16px}
+.day-item>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:72px;padding:12px 0;cursor:pointer;list-style:none}
+.day-item>summary::-webkit-details-marker{display:none}
+.day-item>summary h2{margin:4px 0;font-size:18px}
+.day-item[open]{padding-bottom:16px}
+.day-item[open] .chevron{transform:rotate(180deg)}
