@@ -1,3 +1,4 @@
+import {ConsentGate} from './Privacy';
 import {useEffect,useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import {supabase,getMode,setMode as saveRole} from './supabase';
@@ -8,7 +9,7 @@ function App(){const [session,setSession]=useState<any>(undefined),[mode,setMode
 function choose(r:'coach'|'athlete'){saveRole(r);setRole(r);setMsg('');if(r==='coach'&&location.search)history.replaceState(null,'','/')}
 useEffect(()=>{supabase.auth.getSession().then(r=>setSession(r.data.session));const {data}=supabase.auth.onAuthStateChange((event,s)=>{setSession(s);if(event==='PASSWORD_RECOVERY')setMode('new')});return()=>data.subscription.unsubscribe()},[]);
 if(session===undefined)return null;
-if(session&&mode!=='new')return <Home key={session.user.id}/>;
+if(session&&mode!=='new')return <ConsentGate key={session.user.id}><Home/></ConsentGate>;
 async function submit(e:any){e.preventDefault();setBusy(true);setMsg('');const f=new FormData(e.currentTarget),email=String(f.get('email')),password=String(f.get('password'));
 const back=location.origin+'/'+location.search;
 let r:any=mode==='in'?await supabase.auth.signInWithPassword({email,password}):mode==='up'?await supabase.auth.signUp({email,password,options:{emailRedirectTo:back}}):mode==='reset'?await supabase.auth.resetPasswordForEmail(email,{redirectTo:location.origin}):await supabase.auth.updateUser({password});

@@ -1,3 +1,4 @@
+import {AccountData} from './Privacy';
 import {useEffect,useState} from 'react';
 import {supabase} from './supabase';
 
@@ -37,6 +38,7 @@ export function Profile({profile,onClose,onSaved}:{profile:any,onClose:()=>void,
         <button className="primary full" disabled={busy}>{busy?'Guardando…':'Guardar cambios'}</button>
       </form>
       {msg&&<p role="status">{msg}</p>}
+      <AccountData/>
       <button className="text-button full" onClick={()=>supabase.auth.signOut({scope:'local'})}>Cerrar sesión</button>
       <button className="text-button full" onClick={onClose}>Volver</button>
     </section>
