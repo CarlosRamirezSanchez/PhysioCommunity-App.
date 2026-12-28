@@ -9,15 +9,6 @@ export function friendly(m:string){
   if(/violates|constraint|invalid input/i.test(m))return 'Hay un dato no válido. Revisa los números y vuelve a intentar.';
   return /[áéíóúñ¿¡]|^(Usa|El |La |Las |Este|Código|Registra|Inicia)/.test(m)?m:'No se pudo completar. Inténtalo de nuevo.';
 }
-const zones:[string,number,number][]=[['Cabeza o cuello',60,22],['Hombro derecho',34,48],['Hombro izquierdo',86,48],['Pecho o espalda alta',60,58],['Codo derecho',25,82],['Codo izquierdo',95,82],['Zona lumbar o abdomen',60,88],['Muñeca o mano derecha',17,112],['Muñeca o mano izquierda',103,112],['Cadera',60,112],['Rodilla derecha',48,160],['Rodilla izquierda',72,160],['Tobillo o pie derecho',47,205],['Tobillo o pie izquierdo',73,205]];
-export function BodyMap(){
-  const [z,setZ]=useState('');
-  return <div><p>¿Dónde dolió? (vista de frente)</p><input type="hidden" name="zone" value={z}/>
-    <svg viewBox="0 0 120 220" style={{width:'100%',maxWidth:260,display:'block',margin:'auto'}}>
-      <path d="M60 36V112M34 48H86M34 48L17 112M86 48L103 112M60 112L48 160L47 205M60 112L72 160L73 205" stroke="#bbb" strokeWidth="9" fill="none" strokeLinecap="round"/><circle cx="60" cy="20" r="14" fill="#bbb"/>
-      {zones.map(([n,x,y])=><circle key={n} role="button" aria-label={n} tabIndex={0} cx={x} cy={y} r="10" fill={z===n?'#e0ac2b':'#fff'} stroke="#111" onClick={()=>setZ(z===n?'':n)} onKeyDown={e=>{if(e.key==='Enter')setZ(n)}}/>)}
-    </svg><p role="status">{z||'Sin zona marcada'}</p></div>;
-}
 export function Card({clientId,coach}:{clientId:string,coach:boolean}){
   const empty={injuries:'',avoid:'',goals:''};
   const [c,setC]=useState<any>(empty),[msg,setMsg]=useState('');

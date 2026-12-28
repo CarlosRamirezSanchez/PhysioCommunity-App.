@@ -1,3 +1,4 @@
+import {bodyData} from './bodyData';
 import {AccountData} from './Privacy';
 import {useEffect,useState} from 'react';
 import {supabase} from './supabase';
@@ -8,7 +9,7 @@ export function Avatar({path,name}:{path?:string,name?:string}){
   return <span className="avatar">{src?<img src={src} alt="Foto de perfil" style={{width:'100%',height:'100%',objectFit:'cover',borderRadius:'50%'}}/>:name?.slice(0,2).toUpperCase()||'PC'}</span>;
 }
 
-export function Profile({profile,onClose,onSaved}:{profile:any,onClose:()=>void,onSaved:()=>void}){
+export function Profile({profile,onClose,onSaved,athlete}:{athlete?:any,profile:any,onClose:()=>void,onSaved:()=>void}){
   const [name,setName]=useState(profile.name),[age,setAge]=useState(profile.age??''),[file,setFile]=useState<File|null>(null),[msg,setMsg]=useState(''),[busy,setBusy]=useState(false);
   async function save(e:any){
     e.preventDefault();setBusy(true);setMsg('');
@@ -31,6 +32,7 @@ export function Profile({profile,onClose,onSaved}:{profile:any,onClose:()=>void,
     <section className="panel" style={{maxWidth:420,margin:'40px auto'}}>
       <h2>Mi perfil</h2>
       <p><Avatar path={profile.avatar} name={profile.name}/> {profile.role==='coach'?'Entrenador':'Entrenado'}</p>
+      {athlete&&<div className="last-time"><p><strong>Datos registrados por tu entrenador</strong></p><p>{bodyData(athlete)||'Sin datos todavía'}</p><p>Objetivo: {athlete.goal}</p></div>}
       <form onSubmit={save}>
         <label>Nombre<input required maxLength={120} value={name} onChange={e=>setName(e.target.value)}/></label>
         <label>Edad<input type="number" min={5} max={110} value={age} onChange={e=>setAge(e.target.value)}/></label>

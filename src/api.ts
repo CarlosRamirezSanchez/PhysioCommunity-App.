@@ -12,11 +12,13 @@ const ids=new Set(clients.map((c:any)=>c.id)),programs=p.filter((x:any)=>ids.has
 sets.sort((a:any,b:any)=>a.exercise_index-b.exercise_index||a.set_number-b.set_number);
 return {profile:{...profile,role:mode},clients,programs,sessions,sets,exercises:ex.map((e:any)=>({...e,group:e.category,coach_id:e.coach_id===uid?uid:null}))}}
 function clean(e:any){if(!validVideo(e.video||''))throw Error('Usa un video de YouTube, Vimeo o súbelo.');return {name:e.name.trim(),group:e.group||'General',body:e.body||'General',tip:e.tip,video:e.video||'',images:e.images||[]}}
+const num=(v:any)=>v===''||v==null?null:Number(String(v).replace(',','.'));
+const body=(b:any)=>({age:num(b.age),height_cm:num(b.height_cm),weight_kg:num(b.weight_kg)});
 export async function act(b:any){
 switch(b.action){
 case 'onboard':ok(await db.rpc('onboard',{p_name:b.name,p_role:b.role,p_code:b.role==='athlete'?String(b.code).trim():null}));break;
-case 'client':ok(await db.from('clients').insert({name:b.name,goal:b.goal}));break;
-case 'edit_client':ok(await db.from('clients').update({name:b.name,goal:b.goal}).eq('id',b.client_id));break;
+case 'client':ok(await db.from('clients').insert({name:b.name,goal:b.goal,...body(b)}));break;
+case 'edit_client':ok(await db.from('clients').update({name:b.name,goal:b.goal,...body(b)}).eq('id',b.client_id));break;
 case 'delete_client':ok(await db.from('clients').delete().eq('id',b.client_id));break;
 case 'exercise':{const {group,...e}=clean(b),row={...e,category:group};
 if(b.id){const r=ok(await db.from('exercises').update({...row,revision:b.revision+1}).eq('id',b.id).eq('revision',b.revision).select('id'));if(!r.length)throw Error('El ejercicio cambió en otra ventana. Recarga la página.')}
